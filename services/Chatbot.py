@@ -301,6 +301,10 @@ def edition_needs_for_intent(intent, programme_code, module_code, programme_type
 MODULE_CODE_PATTERN = re.compile(r"\b(\d[A-Z]{2,6}\d{3})\b")
 PROGRAMME_CODE_PATTERN = re.compile(r"\b(4[A-Z]{2,4}\d{2})\b")
 
+# What the assistant currently covers. Update this one line when more handbooks are added.
+SUPPORTED_SCOPE = ("Faculty of Science, Agriculture and Engineering mainstream BSc "
+                   "programmes (4BSC01 to 4BSC37)")
+
 INTENT_KEYWORDS = {
     "module_count": ["how many modules", "number of modules"],
     "list_electives": ["elective", "electives", "choose", "choice"],
@@ -405,6 +409,14 @@ def get_programme_names():
 def match_programme_code(question, known_codes):
     m = PROGRAMME_CODE_PATTERN.search(question.upper())
     if m and m.group(1) in known_codes:
+        return m.group(1)
+    return None
+
+
+def unsupported_programme_code(question, known_codes):
+    # A programme code the student typed that isn't in our handbooks (e.g. 4BA01 or 4BSC40).
+    m = PROGRAMME_CODE_PATTERN.search(question.upper())
+    if m and m.group(1) not in known_codes:
         return m.group(1)
     return None
 
@@ -2468,7 +2480,8 @@ def _route_answer(question, intent, programme_code, module_code, programme_type,
         return data(summary)
 
     return (
-        "I couldn't find information to answer that. I can help with: "
+        f"I couldn't find information to answer that. I currently cover {SUPPORTED_SCOPE}. "
+        "I can help with: "
         "a programme's modules, electives, or majors/compulsory modules; "
         "total credits or number of modules to graduate; admission "
         "requirements; prerequisites for a specific module; or a "
@@ -2509,6 +2522,14 @@ def answer_question(question, known_codes, context=None):
         detected = {"intent": suggestion["intent"], "programme_code": suggestion["programme_code"],
                     "module_code": suggestion["module_code"], "programme_type": None}
         ask_text = suggestion["question"]
+
+    # 1b. a programme outside what we cover -- say so plainly instead of guessing
+    if detected is None:
+        outside = unsupported_programme_code(message, known_codes)
+        if outside:
+            return finish(f"I don't have information on {outside} yet. For now I only cover "
+                          f"{SUPPORTED_SCOPE}. Please check with your faculty office for other "
+                          "programmes.")
 
     # 2. handbook edition commands / choices
     if detected is None:
