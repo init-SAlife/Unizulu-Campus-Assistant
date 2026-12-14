@@ -251,7 +251,7 @@
 
     <div id="attachmentPreview" class="attachment-preview"></div>
     <div class="chat-input-bar">
-      <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg" multiple hidden>
+      <input id="fileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
       <!-- the document type is chosen in the paperclip's menu (chat.js keeps it with each file) -->
       <select id="documentType" class="document-type" aria-label="Document type" hidden>
         <option value="academic_record">Academic record</option>
@@ -274,7 +274,7 @@
             <span class="attach-menu-icon" aria-hidden="true">🧾</span>
             <span><strong>Proof of registration</strong><small>Check your registered modules against your programme</small></span>
           </button>
-          <p class="attach-menu-note">PDF, PNG or JPG</p>
+          <p class="attach-menu-note">PDF only</p>
         </div>
       </div>
       <input id="chatInput" type="text" placeholder="Ask a question, attach a document, or speak...">

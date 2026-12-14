@@ -10,7 +10,7 @@ from routes.auth_routes import current_user, login_required
 
 chatbot_bp = Blueprint("chatbot", __name__)
 
-ALLOWED_UPLOAD_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg"}
+ALLOWED_UPLOAD_EXTENSIONS = {".pdf"}  # PDF only: download the document from iEnabler as a PDF
 
 # a chat without a title is offered to Claude for naming on each of its
 # first few messages; if it's still only small talk by then, it's named anyway
@@ -258,7 +258,7 @@ def upload_documents():
 
     files = [file for file in request.files.getlist("files") if file and file.filename]
     if not files:
-        return jsonify({"error": "Select at least one PDF or image file."}), 400
+        return jsonify({"error": "Select at least one PDF file."}), 400
 
     conversation, error = load_chat(request.form.get("chat_id"))
     if error:
@@ -270,7 +270,7 @@ def upload_documents():
         for file in files:
             extension = os.path.splitext(file.filename)[1].lower()
             if extension not in ALLOWED_UPLOAD_EXTENSIONS:
-                return jsonify({"error": "Only PDF, PNG, JPG, and JPEG files are supported."}), 400
+                return jsonify({"error": "Only PDF files are supported. Please download the document from iEnabler as a PDF and upload that."}), 400
 
             safe_name = secure_filename(file.filename) or "document"
             handle = tempfile.NamedTemporaryFile(
@@ -321,8 +321,14 @@ def upload_documents():
                 "modules or results may be missing or misread. If anything looks "
                 "wrong, try uploading it again or a clearer copy."
             )
-        if extracted.get("failed_files"):
-            message += " Some files could not be processed."
+        failed = extracted.get("failed_files") or []
+        if failed and len(failed) == len(temporary_paths):
+            # nothing could be read at all -- say so plainly instead of "uploaded and extracted"
+            message = ("I couldn't read that document. If it's a scan or a photo saved as a PDF, "
+                       "please download the original PDF from iEnabler and upload that instead.")
+        elif failed:
+            message += (" Some files could not be read. If a file is a scan or a photo saved as a PDF, "
+                        "please download the original PDF from iEnabler and upload that instead.")
 
         label = "academic record" if document_type == "academic_record" else "proof of registration"
         names = ", ".join(secure_filename(f.filename) or "document" for f in files)
