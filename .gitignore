@@ -17,3 +17,8 @@ conversation_memory.json
 *.sql.backup
 campus_backup.sql
 parking_status.db*
+
+
+# private notes
+docs/challenges.md
+docs/limitations.md

@@ -16,7 +16,7 @@ function setChatInUrl(chatId){
 
 function setChatHeader(title, handbook){
   document.getElementById('chatTitle').textContent = title || 'New chat';
-  if(currentView === 'chatView') document.title = (title ? title + ' · ' : '') + 'UNIZULU Campus AI Assistant';
+  if(currentView === 'chatView') document.title = (title ? title + ' · ' : 'AI Assistant · ') + 'UNIZULU Campus AI Assistant';
   const chip = document.getElementById('handbookChip');
   if(handbook){
     chip.textContent = `${handbook.year} handbook`;

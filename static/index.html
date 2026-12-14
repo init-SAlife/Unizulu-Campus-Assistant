@@ -224,7 +224,6 @@
         <h1 id="chatTitle" class="chat-title">New chat</h1>
         <span id="handbookChip" class="handbook-chip" hidden></span>
       </div>
-      <div class="accuracy-note">for more accurate responses please use module/programme codes if possible</div>
 
       <!-- guests only: how many questions are left, and what signing in adds -->
       <div id="guestBanner" class="guest-banner" hidden>
@@ -237,14 +236,14 @@
       <template id="welcomeTemplate">
         <div class="msg-row bot welcome">
           <div class="bubble">
-            <p class="greet">Sawubona<span class="welcome-name"></span>! I am your UNIZULU Campus AI Assistant.</p>
+            <p class="greet">Sawubona<span class="welcome-name"></span>! I am your UNIZULU AI Assistant.</p>
             <p>I can help with:</p>
             <ul>
               <li>Module selection and credit requirements</li>
               <li>Registration rules and prerequisites</li>
-              <li>Campus venue directions</li>
             </ul>
             <p class="scope-note">For now I cover Faculty of Science, Agriculture and Engineering mainstream BSc programmes only (4BSC01 to 4BSC37).</p>
+            <p class="welcome-tip">For more accurate responses, please use module or programme codes where possible (e.g. 4CPS231, 4BSC21).</p>
             <p class="welcome-howto">Type your question, tap the mic to speak, or attach your academic record or proof of registration.</p>
           </div>
         </div>
@@ -252,7 +251,7 @@
 
     <div id="attachmentPreview" class="attachment-preview"></div>
     <div class="chat-input-bar">
-      <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg" multiple hidden>
+      <input id="fileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
       <!-- the document type is chosen in the paperclip's menu (chat.js keeps it with each file) -->
       <select id="documentType" class="document-type" aria-label="Document type" hidden>
         <option value="academic_record">Academic record</option>
@@ -275,7 +274,7 @@
             <span class="attach-menu-icon" aria-hidden="true">🧾</span>
             <span><strong>Proof of registration</strong><small>Check your registered modules against your programme</small></span>
           </button>
-          <p class="attach-menu-note">PDF, PNG or JPG</p>
+          <p class="attach-menu-note">PDF only</p>
         </div>
       </div>
       <input id="chatInput" type="text" placeholder="Ask a question, attach a document, or speak...">
