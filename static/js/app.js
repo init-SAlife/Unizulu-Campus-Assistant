@@ -17,15 +17,21 @@ function showView(viewId){
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === viewId));
   if(viewId === 'chatView'){
     setChatInUrl(currentChatId);
+    const chatName = document.getElementById('chatTitle').textContent;
+    document.title = (chatName && chatName !== 'New chat' ? chatName + ' · ' : 'AI Assistant · ')
+                     + 'UNIZULU Campus AI Assistant';
     document.getElementById('chatInput').focus();
   } else if(viewId === 'exploreView'){
     // the Explorer keeps its own address (/#explore/...) and draws the page it names
     if(!window.location.hash.startsWith('#explore')) history.replaceState(null, '', explorerLastAddress());
     document.title = 'Explorer · UNIZULU Campus AI Assistant';
     onExplorerShown();
+  } else if(viewId === 'navView'){
+    onNavigatorShown();
+    history.replaceState(null, '', '/#navigate');
+    document.title = 'Campus Navigator · UNIZULU Campus AI Assistant';
   } else {
-    if(viewId === 'navView') onNavigatorShown();
-    history.replaceState(null, '', viewId === 'navView' ? '/#navigate' : '/');
+    history.replaceState(null, '', '/');
     document.title = 'UNIZULU Campus AI Assistant';
   }
   window.scrollTo(0, 0);

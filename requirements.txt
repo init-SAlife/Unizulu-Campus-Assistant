@@ -5,7 +5,5 @@ psycopg2-binary
 anthropic
 networkx          # Campus Navigator: walking routes (campus_graph.py)
 pdfplumber        # backup reader for uploaded PDFs
-pytesseract       # backup reader for images (also needs the Tesseract program installed)
-Pillow
-PyMuPDF           # turns scanned PDF pages into images for the backup reader
+Pillow            # needed by pdfplumber
 gunicorn          # production web server (used on Render)
